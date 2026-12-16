@@ -2691,3 +2691,23 @@ body {
     background-position: center center !important;
   }
 }
+
+
+/* Public notice section remains visible even before the first notice is published. */
+.public-notices-empty{
+  min-height:180px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:30px 20px;
+  border:1px dashed #d7dfeb;
+  border-radius:18px;
+  background:rgba(255,255,255,.72);
+  color:#65748a;
+  text-align:center;
+}
+.public-notices-empty svg{color:#b58a43}
+.public-notices-empty h3{margin:2px 0 0;color:#17365f;font-size:19px}
+.public-notices-empty p{margin:0;font-size:13px;line-height:1.6}
