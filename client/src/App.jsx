@@ -127,7 +127,7 @@ const handleLogout = async () => {
   { label: "Facilities", href: "#facilities", icon: Building2 },
   { label: "Management", href: "#management", icon: Users },
   { label: "Gallery", href: "#gallery", icon: Image },
-  ...(publicNotices.length ? [{ label: "Notices", href: "#notices", icon: Bell }] : []),
+  { label: "Notices", href: "#notices", icon: Bell },
   { label: "Contact", href: "#contact", icon: PhoneCall }
 ];
 
@@ -440,22 +440,30 @@ return (
         </div>
       </section>
 
-      {publicNotices.length > 0 && <section className="public-notices-section section-padding" id="notices">
+      <section className="public-notices-section section-padding" id="notices">
         <div className="container">
           <div className="section-heading">
             <span className="section-eyebrow">SCHOOL UPDATES</span>
             <h2>Latest <span>Notices & Announcements</span></h2>
             <p>Important updates and announcements from Sanskar Public School.</p>
           </div>
-          <div className="public-notices-grid">
-            {publicNotices.map((notice) => <article className="public-notice-card" key={notice.id}>
-              <span>{notice.category || "General"}{notice.publish_date ? " · " + new Date(notice.publish_date).toLocaleDateString("en-IN") : ""}</span>
-              <h3>{notice.title}</h3>
-              {notice.description && <p>{notice.description}</p>}
-            </article>)}
-          </div>
+          {publicNotices.length > 0 ? (
+            <div className="public-notices-grid">
+              {publicNotices.map((notice) => <article className="public-notice-card" key={notice.id}>
+                <span>{notice.category || "General"}{notice.publish_date ? " · " + new Date(notice.publish_date).toLocaleDateString("en-IN") : ""}</span>
+                <h3>{notice.title}</h3>
+                {notice.description && <p>{notice.description}</p>}
+              </article>)}
+            </div>
+          ) : (
+            <div className="public-notices-empty" role="status">
+              <Bell size={28} />
+              <h3>No new notices at the moment</h3>
+              <p>Please check this section again for the latest school announcements.</p>
+            </div>
+          )}
         </div>
-      </section>}
+      </section>
 
       <section className="message-section section-padding">
         <div className="container message-grid">
@@ -589,7 +597,7 @@ return (
             <a href="#academics">Academics</a>
             <a href="#facilities">Facilities</a>
             <a href="#gallery">Gallery</a>
-            {publicNotices.length > 0 && <a href="#notices">Notices</a>}
+            <a href="#notices">Notices</a>
             <a href="#contact">Contact</a>
           </div>
 
